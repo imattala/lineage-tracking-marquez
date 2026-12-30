@@ -95,6 +95,8 @@ services:
       WAREHOUSE_DSN: postgresql://warehouse:warehouse@warehouse-db:5432/warehouse
       OPENLINEAGE_URL: http://marquez:5000
       OPENLINEAGE_NAMESPACE: lineage-demo
+      DBT_PROFILES_DIR: /opt/airflow/dbt
+      DBT_WAREHOUSE_HOST: warehouse-db
     command:
       - bash
       - -c
@@ -107,6 +109,7 @@ services:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
       - ./pipeline:/opt/airflow/pipeline
+      - ./dbt:/opt/airflow/dbt
 
   airflow-webserver:
     build:

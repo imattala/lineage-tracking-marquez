@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer, passed through from the raw landing table.
+    columns:
+      - name: customer_id
+      - name: name
+      - name: email
+      - name: created_at
+
+  - name: stg_orders
+    description: One row per order, passed through from the raw landing table.
+    columns:
+      - name: order_id
+      - name: customer_id
+      - name: order_date
+      - name: amount
+      - name: status

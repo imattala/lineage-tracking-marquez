@@ -80,7 +80,11 @@ def ingest_table(table_name: str) -> None:
     )
     output_dataset = OutputDataset(
         namespace=WAREHOUSE_NAMESPACE,
-        name=f"public.{table_name}",
+        # OpenLineage's JDBC naming convention is <database>.<schema>.<table>
+        # - matters here because dbt-ol (M4) names its own source/target
+        # datasets this way, and they need to line up exactly for the
+        # lineage graph to connect across the ingest/dbt boundary.
+        name=f"warehouse.public.{table_name}",
         facets={
             "schema": schema_dataset.SchemaDatasetFacet(fields=schema_fields),
             "dataSource": datasource_dataset.DatasourceDatasetFacet(
