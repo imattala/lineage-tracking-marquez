@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: warehouse
+    schema: public
+    tables:
+      - name: raw_customers
+        columns:
+          - name: customer_id
+          - name: name
+          - name: email
+          - name: created_at
+      - name: raw_orders
+        columns:
+          - name: order_id
+          - name: customer_id
+          - name: order_date
+          - name: amount
+          - name: status

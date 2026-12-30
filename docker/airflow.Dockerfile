@@ -8,4 +8,7 @@ FROM apache/airflow:2.11.2
 RUN pip install --no-cache-dir \
     apache-airflow-providers-openlineage==2.21.1 \
     "psycopg[binary]==3.3.9" \
-    faker==40.63.0
+    faker==40.63.0 \
+    dbt-core==1.12.8 \
+    dbt-postgres==1.11.0 \
+    openlineage-dbt==1.56.0

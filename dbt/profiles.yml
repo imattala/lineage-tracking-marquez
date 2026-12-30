@@ -1,0 +1,12 @@
+lineage_demo:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_WAREHOUSE_HOST', 'localhost') }}"
+      port: 5432
+      user: warehouse
+      password: warehouse
+      dbname: warehouse
+      schema: analytics
+      threads: 1

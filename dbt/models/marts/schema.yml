@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: customer_order_summary
+    description: One row per customer with their total order count and spend.
+    columns:
+      - name: customer_id
+      - name: name
+      - name: email
+      - name: order_count
+      - name: total_amount
