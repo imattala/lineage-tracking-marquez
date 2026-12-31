@@ -97,6 +97,7 @@ services:
       OPENLINEAGE_NAMESPACE: lineage-demo
       DBT_PROFILES_DIR: /opt/airflow/dbt
       DBT_WAREHOUSE_HOST: warehouse-db
+      MARQUEZ_URL: http://marquez:5000
     command:
       - bash
       - -c

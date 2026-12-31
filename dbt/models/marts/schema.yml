@@ -5,7 +5,14 @@ models:
     description: One row per customer with their total order count and spend.
     columns:
       - name: customer_id
+        tests:
+          - unique
+          - not_null
       - name: name
       - name: email
       - name: order_count
+        tests:
+          - not_null
       - name: total_amount
+        tests:
+          - not_null
