@@ -1,6 +1,11 @@
 .PHONY: up down destroy venv seed dag urls status
 
 up:
+	# airflow/logs is gitignored, so on a fresh clone Docker would create it
+	# as an empty root-owned bind-mount point - the container (UID 1000)
+	# can't write to that and airflow-init fails outright. Creating it as
+	# the host user first avoids that.
+	mkdir -p airflow/logs
 	docker compose up -d --build
 
 down:
@@ -20,6 +25,10 @@ seed: venv
 	.venv/bin/python3 pipeline/ingest.py
 
 dag:
+	# DAGs start paused (AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION) - a
+	# paused DAG accepts a trigger but the scheduler never runs it, so
+	# unpausing is part of "trigger the pipeline", not a separate step.
+	docker exec lineage-tracking-marquez-airflow-scheduler-1 airflow dags unpause ingest_landing_tables
 	docker exec lineage-tracking-marquez-airflow-scheduler-1 airflow dags trigger ingest_landing_tables
 	@echo "triggered - check progress with: make status"
 
