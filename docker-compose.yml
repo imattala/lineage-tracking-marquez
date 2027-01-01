@@ -28,6 +28,12 @@ services:
     depends_on:
       marquez-db:
         condition: service_healthy
+    # On a brand-new volume, marquez-db's first startup runs initdb, then
+    # restarts internally to apply config - pg_isready can report healthy
+    # during that restart's connection-refused gap. marquez has no retry
+    # loop of its own and isn't restarted by Compose by default, so a
+    # connection attempt that lands in that gap kills it for good.
+    restart: on-failure:5
 
   marquez-web:
     image: marquezproject/marquez-web:0.50.0
